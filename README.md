@@ -1,26 +1,153 @@
 # n8n-nodes-exasol
-
 [![CI](https://github.com/exasol/n8n-nodes/actions/workflows/ci.yml/badge.svg)](https://github.com/exasol/n8n-nodes/actions/workflows/ci.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=com.exasol%3An8n-nodes&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=com.exasol%3An8n-nodes)
 
-n8n community nodes for [Exasol](https://www.exasol.com/).
+An n8n community node for interacting with Exasol databases.
+## Features
 
-[Installation](#installation)  
-[Operations](#operations)  
-[Credentials](#credentials)  
-[Compatibility](#compatibility)  
-[Example workflows](#example-workflows)  
-[Resources](#resources)  
-[Version history](#version-history)
+- Execute custom SQL queries
+- Insert, update, delete, and upsert records
+- Select rows without writing SQL
+- Explore schemas, tables, and metadata
+- Use Exasol as a tool in n8n AI Agents
+- Support for parameterized queries
+
+
+## Table of Contents
+
+- [Installation](#installation)
+- [Local Development Quick Start](#local-development-quick-start)
+- [Operations](#operations)
+- [Credentials](#credentials)
+- [Compatibility](#compatibility)
+- [Example Workflows](#example-workflows)
+- [Resources](#resources)
+- [Version History](#version-history)
+- [License](#license)
 
 ## Installation
 
 Follow the [n8n community node installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) to install this package in your n8n instance.
 
-Package name: `n8n-nodes-exasol` (npm package; the GitHub repository is [exasol/n8n-nodes](https://github.com/exasol/n8n-nodes)).
+```markdown 
+Package name: `n8n-nodes-exasol`
+
+GitHub repository: `exasol/n8n-nodes`
+
+```
+
+For additional installation and management options, see:
+
+- https://docs.n8n.io/integrations/community-nodes/
+- https://docs.n8n.io/integrations/community-nodes/installation-and-management/
+  
+## Local Development Quick Start
+Use this section if you want to build, test, or contribute to the project locally.
+
+### Prerequisites
+- Node.js 24 LTS (recommended)
+- npm
+- Docker (for `npm run dev`)
+- Access to an Exasol database
+  
+### Step 1: Clone the repository
+```bash
+git clone https://github.com/exasol/n8n-nodes.git
+cd n8n-nodes
+```
+### Step 2: Install dependencies
+```bash
+npm install
+```
+
+### Step 3: Start the local development environment 
+```bash
+npm run dev
+```
+This command starts n8n in a Docker container with the Exasol node loaded automatically and rebuilds the project when source files change.
+
+Open the n8n editor:
+
+```text
+http://localhost:5678
+```
+
+### Step 4: Verify the setup
+Create an Exasol [credential](#credentials) and execute:
+
+```sql
+SELECT CURRENT_TIMESTAMP;
+```
+A successful response confirms that:
+
+- n8n is running
+- the Exasol node is loaded
+- the credentials are configured correctly
+- the database connection is working
+
+
+### Alternative: Use an Existing n8n Installation
+
+If you want to test the node in your own n8n installation instead of using `npm run dev`:
+
+If you don't have n8n installed yet:
+
+```bash
+npm install -g n8n
+```
+
+Build the project:
+
+```bash
+npm run build
+```
+
+From the repository root:
+
+```bash
+npm link
+```
+
+Then register the node with your local n8n installation:
+
+```bash
+mkdir -p ~/.n8n/custom
+cd ~/.n8n/custom
+
+npm init -y        # first time only
+npm link n8n-nodes-exasol
+```
+
+Start n8n:
+
+```bash
+n8n start
+```
+
+Open:
+
+```text
+http://localhost:5678
+```
+
+The Exasol node should now be available in the node picker.
+
+Unlike `npm run dev`, changes made to the source code require rebuilding the project:
+
+```bash
+npm run build
+```
+
+### Next Steps
+
+See the [Developer Guide](doc/developer-guide.md) for:
+
+- contributor workflow
+- running tests
+- local database testing
+- release process
 
 ## Operations
-
 ### Database
 
 | Operation | Description |
@@ -40,6 +167,7 @@ Package name: `n8n-nodes-exasol` (npm package; the GitHub repository is [exasol/
 | List Tables | List tables (and optionally views) in a schema |
 | Describe Table | Describe a table or view's columns and constraints |
 
+These operations are commonly used in AI Agent workflows to understand database structure before generating SQL.
 See the [User Guide](doc/user-guide.md) for each operation's fields and behavior (WHERE requirements, batching, execution modes, upsert conflict handling, and so on), and [Example workflows](#example-workflows) below for runnable demos of every operation.
 
 ## Credentials
@@ -66,9 +194,8 @@ syntax, certificate fingerprints, and self-signed certificates.
 - Depends on `@exasol/exasol-driver-ts` `^0.9.0`.
 
 ## Example workflows
-
-Importable demo workflows covering all operations — including using the node as an AI Agent
-tool — live in [examples/](examples/README.md).
+Importable example workflows covering CRUD operations, Schema Explorer, ETL use cases, and AI Agent integration are available in:
+[examples/](examples/README.md).
 
 ## Resources
 
@@ -80,23 +207,6 @@ tool — live in [examples/](examples/README.md).
 - [Community node vs. built-in node gaps](doc/community-vs-builtin.md)
 - [Open questions](doc/open-questions.md)
 
-## Development
-
-```bash
-npm install
-npm run build
-npm run lint
-```
-
-To test locally, link the package into an n8n installation:
-
-```bash
-npm link
-# In your n8n directory:
-npm link n8n-nodes-exasol
-```
-
-See the [Developer Guide](doc/developer-guide.md) for the full contributor workflow, including running the test suites and testing against a local Docker database.
 
 ## Version history
 
