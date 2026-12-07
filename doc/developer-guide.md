@@ -130,3 +130,21 @@ See [CLAUDE.md § Changelog](../CLAUDE.md#changelog) for the exact file format. 
 per release under `doc/changes/` (`changes_X.Y.Z.md`), indexed from `doc/changes/changelog.md`,
 newest first. Keep `## Features`/`## Bug Fixes` entries to one plain sentence each — see the
 existing entries in `doc/changes/changes_0.1.0.md` for the target style.
+
+## Release process
+
+1. On a branch, prepare the release `X.Y.Z`:
+   * Set the version with `npm version X.Y.Z --no-git-tag-version`, which updates `package.json`
+     and `package-lock.json`.
+   * Move the entries from `doc/changes/unreleased.md` to a new `doc/changes/changes_X.Y.Z.md` with
+     the release date and a code name (see [CLAUDE.md § Changelog](../CLAUDE.md#changelog)), leaving
+     only the title in `unreleased.md`, and list the new file in `doc/changes/changelog.md`.
+2. Merge the pull request to `main`.
+3. Create a [new release](https://github.com/exasol/n8n-nodes/releases/new) on GitHub:
+   * Tag: `X.Y.Z` (no `v` prefix), on `main`.
+   * Description: the content of `doc/changes/changes_X.Y.Z.md`.
+4. Publishing the release (not a pre-release) triggers the
+   [publish workflow](../.github/workflows/publish.yml), which publishes the package to npm. Don't
+   publish from your machine, e.g. with `npm run release`: only the workflow can publish.
+5. Check that the workflow succeeded and that the new version is listed at
+   <https://www.npmjs.com/package/n8n-nodes-exasol>.
