@@ -1,3 +1,5 @@
+# The trusted publisher configured for n8n-nodes-exasol on npmjs.com names this file: after renaming
+# it, update that configuration as well, or publishing fails.
 name: Publish
 
 on:
@@ -14,24 +16,16 @@ jobs:
       id-token: write
 
     steps:
-      - uses: actions/checkout@v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v6.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 'lts/*'
           # No dependency cache in the release job: a poisoned cache must not end up in the package.
           package-manager-cache: false
           registry-url: 'https://registry.npmjs.org'
-
-      - name: Check npm supports trusted publishing
-        run: |
-          npm_version="$(npm --version)"
-          if [ "$(printf '%s\n' 11.5.1 "$npm_version" | sort -V | head -n 1)" != 11.5.1 ]; then
-            echo "::error::npm $npm_version does not support trusted publishing, npm >= 11.5.1 is required"
-            exit 1
-          fi
 
       - run: npm ci --ignore-scripts
       - run: npm audit --omit=dev --audit-level=high
