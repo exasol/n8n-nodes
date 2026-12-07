@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      # Lets npm exchange the workflow's OIDC token for a short-lived publish credential
+      # (npm trusted publishing), so no npm access token is stored in the repository.
       id-token: write
 
     steps:
@@ -19,8 +21,17 @@ jobs:
       - uses: actions/setup-node@v6.4.0
         with:
           node-version: 'lts/*'
-          cache: 'npm'
+          # No dependency cache in the release job: a poisoned cache must not end up in the package.
+          package-manager-cache: false
           registry-url: 'https://registry.npmjs.org'
+
+      - name: Check npm supports trusted publishing
+        run: |
+          npm_version="$(npm --version)"
+          if [ "$(printf '%s\n' 11.5.1 "$npm_version" | sort -V | head -n 1)" != 11.5.1 ]; then
+            echo "::error::npm $npm_version does not support trusted publishing, npm >= 11.5.1 is required"
+            exit 1
+          fi
 
       - run: npm ci --ignore-scripts
       - run: npm audit --omit=dev --audit-level=high
@@ -28,7 +39,10 @@ jobs:
       - run: npm run build
 
       - name: Publish to npm
+        # Authenticates via trusted publishing (OIDC). Provenance would be added automatically
+        # with trusted publishing, but n8n's verification requires it, so it is requested explicitly.
         run: npm publish --provenance --access public
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # Required by the prepublishOnly script (n8n-node prerelease), which blocks publishing
+          # outside of `npm run release` and this workflow.
           RELEASE_MODE: 'true'

@@ -39,6 +39,10 @@ credentials saved with earlier versions, which waited indefinitely.
   * Sent Exasol's default number and date formats (`NLS_NUMERIC_CHARACTERS`, `NLS_DATE_FORMAT`, `NLS_TIMESTAMP_FORMAT`) with every statement, so values convert the same on databases configured with other formats, e.g. a decimal comma. **Behavior change:** on such databases, text typed into a Value field must use `.` and `YYYY-MM-DD` (e.g. `1.5`, `2025-01-15`, where `1,5` or `15.01.2025` worked before in Insert and Update), and Execute Query also uses these formats, e.g. for `DATE` results and in `TO_CHAR()`.
 * #57: Removed the input data from the SQL statement quoted in error messages: every value is replaced with `?`, and the rows of a batched Insert or Upsert are shortened to the first one and their number, so the message stays short for any number of items.
 
+## Security
+
+* #61: Published to npm with trusted publishing (OIDC) instead of a long-lived npm access token.
+
 ## Dependency Updates
 
 ### Compile Dependency Updates
