@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-exasol",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"description": "n8n community nodes for Exasol",
 	"license": "MIT",
 	"homepage": "https://github.com/exasol/n8n-nodes",
