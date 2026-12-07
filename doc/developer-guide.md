@@ -130,3 +130,13 @@ See [CLAUDE.md § Changelog](../CLAUDE.md#changelog) for the exact file format. 
 per release under `doc/changes/` (`changes_X.Y.Z.md`), indexed from `doc/changes/changelog.md`,
 newest first. Keep `## Features`/`## Bug Fixes` entries to one plain sentence each — see the
 existing entries in `doc/changes/changes_0.1.0.md` for the target style.
+
+## Releasing
+
+Publishing a GitHub release (not a pre-release) runs
+[`.github/workflows/publish.yml`](../.github/workflows/publish.yml), which publishes the package to
+npm with provenance. It authenticates via
+[npm trusted publishing](https://docs.npmjs.com/trusted-publishers) (GitHub Actions OIDC), so it
+needs no npm access token. The trusted publisher configured for
+`n8n-nodes-exasol` on npmjs.com names this repository and the workflow file `publish.yml`:
+renaming the workflow file breaks publishing until the npm configuration is updated as well.
